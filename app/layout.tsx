@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-
+// 1YZTzl3ONi4uQ9bf      kargotrasahil_db_user
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
