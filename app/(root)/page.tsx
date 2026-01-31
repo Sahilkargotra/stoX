@@ -13,7 +13,7 @@ const page = () => {
     "https://s3.tradingview.com/external-embedding/embed-widget-";
   return (
     <div className=" min-h-screen home-wrapper">
-      <section className="grid w-full gap-4 home-section">
+      <section className="grid w-full gap-4 home-section space-y-4">
         <div className="h-full md:col-span-1 xl:col-span-1">
           <TradingViewWidgetChart
             title="Market Overview"
