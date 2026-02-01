@@ -2,9 +2,14 @@
 import FooterLink from "@/components/forms/FooterLink";
 import InputField from "@/components/forms/InputField";
 import { Button } from "@/components/ui/button";
+import { signInWithEmail } from "@/lib/actions/auth.action";
+import { signInEmail } from "better-auth/api";
+import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
+import { toast } from "sonner";
 
 const SignIn = () => {
+  const router = useRouter();
   const {
     register,
     handleSubmit,
@@ -18,7 +23,20 @@ const SignIn = () => {
 
   const onSubmit = async (data: SignInFormData) => {
     try {
-    } catch (error) {}
+      //sign in logic
+      const result = await signInWithEmail(data);
+      if (result.success) {
+        router.push("/");
+      }
+    } catch (error) {
+      console.log("Sign In Failed");
+      toast.error("Sign In Failed. Please try again.", {
+        description:
+          error instanceof Error
+            ? error.message
+            : "An unexpected error occurred.",
+      });
+    }
   };
   return (
     <div className="flex min-h-screen items-center justify-center">
