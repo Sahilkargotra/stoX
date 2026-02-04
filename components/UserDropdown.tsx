@@ -15,13 +15,14 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import React from "react";
 import { LogOut } from "lucide-react";
 import NavItems from "./NavItems";
+import { signOut } from "@/lib/actions/auth.action";
 
-const UserDropdown = () => {
+const UserDropdown = ({ user }: { user: User }) => {
   const router = useRouter();
-  const handleSignOut = () => {
+  const handleSignOut = async () => {
+    await signOut();
     router.push("/sign-in");
   };
-  const user = { name: "John", email: "contact@stox.com" };
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
@@ -32,7 +33,7 @@ const UserDropdown = () => {
           <Avatar className="h-6 w-6">
             <AvatarImage src="https://github.com/shadcn.png" />
             <AvatarFallback className="bg-yellow-500 text-yellow-900 text-sm font-medium">
-              {user.name[0]}
+              {user.name?.[0]}
             </AvatarFallback>
             <div className="hidden md:flex flex-col items-start">
               <span className="text-base font-medium text-gray-400">

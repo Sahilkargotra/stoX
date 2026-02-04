@@ -3,7 +3,8 @@ import React from "react";
 import NavItems from "./NavItems";
 import UserDropdown from "./UserDropdown";
 
-const Header = () => {
+const Header = ({ user }: { user: User }) => {
+  console.log("Header user:", user);
   return (
     <header className="sticky top-0 header">
       <div className="container header-wrapper">
@@ -14,7 +15,7 @@ const Header = () => {
           {/* <Link href="/about" className="nav-link">*/}
           <NavItems />
         </nav>
-        <UserDropdown />
+        <UserDropdown user={user} />
       </div>
     </header>
   );
